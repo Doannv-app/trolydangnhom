@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App của ĐoànNV — Studio Dựng Video &amp; Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --panel: #141724;
+      --card: #191d2e;
+      --border: #282e45;
+      --text: #eef1f8;
+      --muted: #94a3b8;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #1c1538 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(20, 23, 36, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .search-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      width: 260px;
+      max-width: 100%;
+      font-family: inherit;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent-2); }
+
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+      flex: 1;
+    }
+    .hero {
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), #5b3df5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-2);
+      box-shadow: 0 14px 40px rgba(0, 212, 255, 0.12);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: rgba(124, 92, 255, 0.16);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+    }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 212, 255, 0.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(0, 212, 255, 0.25);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .card-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .feat-chip {
+      font-size: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-cta {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">🎬</div>
+        <span>App của ĐoànNV</span>
+      </div>
+      <input type="text" class="search-box" id="searchInput" placeholder="Tìm nhanh app..." oninput="renderApps()" />
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>App của ĐoànNV</h1>
+      <p>Hệ sinh thái Studio dựng video Co-Pilot chuẩn CapCut (B1–B5), tạo chữ thương hiệu, hiệu ứng UI chuyển động và xuất thẳng MP4 (FFmpeg) hoặc gói dự án CapCut PC.</p>
+    </section>
+
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="app-grid" id="appGrid"></div>
+  </main>
+
+  <footer>
+    © 2026 App của ĐoànNV • Chạy trực tiếp trên trình duyệt, không lưu dữ liệu lên máy chủ.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DANH SÁCH APP — KHI MUỐN THÊM APP MỚI, CHỈ CẦN THÊM 1 MỤC VÀO MẢNG NÀY
+    // =========================================================================
+    const APPS = [
+      {
+        id: 'tro-ly-nhom',
+        title: 'trolydangnhom',
+        icon: '🎬',
+        category: 'social',
+        badge: 'claude',
+        url: './Tro-ly-dang-nhom.html',
+        desc: 'Đăng bài viết lên nhóm',
+        features: ['Timeline 5 Track', 'B2 Màu Da & Bộ Lọc', 'Preset A–H & T1–T6', 'Xuất MP4 + CapCut PC']
+      },
+{
+        id: 'video-studio-pro',
+        title: 'App 4: Dựng video Carousel',
+        icon: '🎬',
+        category: 'Dựng Video Full',
+        badge: 'claude',
+        url: './Carousel Studio.html',
+        desc: 'dựng video dạng trượt',
+        features: ['Timeline 5 Track', 'B2 Màu Da & Bộ Lọc', 'Preset A–H & T1–T6', 'Xuất MP4 + CapCut PC']
+      },
+      {
+        id: 'video-studio-pro',
+        title: 'App 3: Video Studio Pro (CapCut B1–B5)',
+        icon: '🎬',
+        category: 'Dựng Video Full',
+        badge: 'Co-Pilot Studio',
+        url: './Studio_Video_CapCut.html',
+        desc: 'Studio dựng video 5 track chuẩn CapCut: nhận sẵn timeline B1, B3, B4, B5 từ Agent; tinh chỉnh B2 (Ánh sáng, Màu da, Làm mịn, Bộ lọc Sáng/Tự nhiên/Điện ảnh), chèn Preset 1-click và xuất thẳng MP4 + SRT hoặc gói CapCut Desktop.',
+        features: ['Timeline 5 Track', 'B2 Màu Da & Bộ Lọc', 'Preset A–H & T1–T6', 'Xuất MP4 + CapCut PC']
+      },
+      {
+        id: 'text-studio',
+        title: 'App 1: Text Style Studio Pro',
+        icon: '✍️',
+        category: 'CapCut Overlay',
+        badge: '20 Mẫu Text',
+        url: './Studio_Text_CapCut.html',
+        desc: 'Thiết kế các mẫu chữ 2–3 tầng, Pill Hook, Badge, Neon sau đầu; tùy chỉnh animation riêng cho từng khối text và xuất PNG / WebM trong suốt.',
+        features: ['20 Style Mẫu', 'Animation từng khối', '9:16 • 16:9 • 1:1', 'PNG / WebM']
+      },
+      {
+        id: 'ui-motion-studio',
+        title: 'App 2: UI Motion Studio Pro',
+        icon: '⚡',
+        category: 'CapCut Overlay',
+        badge: '20 Hiệu ứng UI',
+        url: './Studio_UI_Motion_CapCut.html',
+        desc: 'Tạo các thẻ giao diện chuyển động: Toggle Switch, Progress Bar %, Step Cards, Profile Card, Biểu đồ tăng trưởng, Camera REC, Kính lúp, Sóng âm...',
+        features: ['20 Hiệu ứng UI', 'Sửa Icon tùy ý', 'Nền tùy chọn', 'PNG / WebM']
+      }
+      // 👇 MẪU ĐỂ BẠN THÊM APP MỚI (bỏ dấu // ở đầu dòng khi dùng):
+      // ,{
+      //   id: 'ten-app-moi',
+      //   title: 'App 3: Tên App Mới Của Bạn',
+      //   icon: '🚀',
+      //   category: 'Tiện ích',
+      //   badge: 'Mới',
+      //   url: './Ten_File_App_3.html',
+      //   desc: 'Mô tả ngắn gọn chức năng của app mới.',
+      //   features: ['Tính năng 1', 'Tính năng 2']
+      // }
+    ];
+
+    let activeCategory = 'Tất cả';
+
+    function init() {
+      const cats = ['Tất cả', ...new Set(APPS.map(a => a.category))];
+      const bar = document.getElementById('filterBar');
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.textContent === cat));
+          renderApps();
+        };
+        bar.appendChild(btn);
+      });
+      renderApps();
+    }
+
+    function renderApps() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('appGrid');
+      const filtered = APPS.filter(a => {
+        const matchCat = activeCategory === 'Tất cả' || a.category === activeCategory;
+        const matchText = !q || a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map(a => `
+        <a class="app-card" href="${a.url}">
+          <div class="card-top">
+            <div class="card-icon">${a.icon}</div>
+            <span class="card-tag">${a.badge}</span>
+          </div>
+          <h2 class="card-title">${a.title}</h2>
+          <p class="card-desc">${a.desc}</p>
+          <div class="card-features">
+            ${(a.features || []).map(f => `<span class="feat-chip">${f}</span>`).join('')}
+          </div>
+          <div class="card-cta">
+            <span>Mở Studio</span>
+            <span>→</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    init();
+  </script>
+</body>
+</html>
